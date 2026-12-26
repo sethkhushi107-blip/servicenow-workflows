@@ -2,7 +2,13 @@
 
 Six workflows I built in ServiceNow Workflow Studio on a personal developer instance. They cover catalog forms, approvals, fulfilment tasks, decision tables and a custom scripted action.
 
-**[Watch the walkthrough video (MP4)](media/servicenow-workflows-walkthrough.mp4)** (about 70 seconds, captions, no sound)
+**[Watch the walkthrough video (MP4)](media/servicenow-workflows-walkthrough.mp4?raw=true)** (about 70 seconds, captions, no sound)
+
+
+
+https://github.com/user-attachments/assets/83aa4fcf-2563-4e74-896b-96743489cba7
+
+
 
 ![Software installation flow](media/software-flow-1.png)
 
