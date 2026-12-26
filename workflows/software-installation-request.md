@@ -1,4 +1,8 @@
-<img src="../visuals/banner-software.png" alt="Software Installation Request, working" width="100%">
+# Software Installation Request
+
+Gets the right approval first, then creates the install task.
+
+**Status:** Working
 
 <img src="../visuals/flow-software.png" alt="Flow: an employee requests software. The manager decides, or the Service Desk if there is no manager. If approved, Desktop Support installs it and the request closes. If rejected, the request closes and the requester is told." width="100%">
 

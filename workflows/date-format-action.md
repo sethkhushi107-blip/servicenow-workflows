@@ -1,4 +1,8 @@
-<img src="../visuals/banner-date.png" alt="Date Format Action, working" width="100%">
+# Date Format Action
+
+A reusable script step that changes the date format in any flow.
+
+**Status:** Working
 
 <img src="../visuals/flow-date.png" alt="Flow: a new incident triggers the flow. Its created date is read. If it has three date parts, they are reordered and written to the log. If not, the flow stops with a clear error." width="100%">
 

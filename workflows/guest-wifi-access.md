@@ -1,4 +1,8 @@
-<img src="../visuals/banner-wifi.png" alt="Guest Wi-Fi Access, working" width="100%">
+# Guest Wi-Fi Access
+
+Tracks visitor Wi-Fi access from request to close.
+
+**Status:** Working
 
 <img src="../visuals/flow-wifi.png" alt="Flow: a host requests visitor Wi-Fi. If access is needed for more than 7 days, the reason is added to the work notes. Network Operations sets up access, then the request closes." width="100%">
 

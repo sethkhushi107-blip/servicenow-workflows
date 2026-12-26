@@ -1,4 +1,8 @@
-<img src="../visuals/banner-drive.png" alt="Shared Drive Access, in progress" width="100%">
+# Shared Drive Access
+
+Requests access to a department drive. Full Control needs a second approval.
+
+**Status:** In progress
 
 <img src="../visuals/flow-drive.png" alt="Flow: an employee picks a drive, which is built. Still to do: the manager decides, Full Control also needs the owner group, then access is given and the request closes." width="100%">
 

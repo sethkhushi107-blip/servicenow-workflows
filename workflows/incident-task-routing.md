@@ -1,4 +1,8 @@
-<img src="../visuals/banner-routing.png" alt="Incident Task Routing, working" width="100%">
+# Incident Task Routing
+
+Uses a decision table to pick the support group.
+
+**Status:** Working
 
 <img src="../visuals/flow-routing.png" alt="Flow: an incident task is created or updated. Its category and region go into a decision table. America goes to the America Support Group and EMEA goes to the UK Support Group. The task is assigned and a work note is added." width="100%">
 

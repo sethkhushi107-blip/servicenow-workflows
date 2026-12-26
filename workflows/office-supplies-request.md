@@ -1,4 +1,8 @@
-<img src="../visuals/banner-supplies.png" alt="Office Supplies Request, known issue" width="100%">
+# Office Supplies Request
+
+Creates a delivery task and waits until it is done.
+
+**Status:** Known issue
 
 <img src="../visuals/flow-supplies.png" alt="Flow: an employee orders supplies. The flow creates a request and item, creates a delivery task, waits for delivery, then closes the request and item it created." width="100%">
 
