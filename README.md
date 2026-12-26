@@ -1,38 +1,39 @@
-# ServiceNow Workflows
+<img src="visuals/hero.png" alt="ServiceNow Workflows. Six automations built in Workflow Studio by Khushi Seth" width="100%">
 
-Six workflows I built in ServiceNow Workflow Studio on a personal developer instance. They cover catalog forms, approvals, fulfilment tasks, decision tables and a custom scripted action.
-
-**[Watch the walkthrough video (MP4)](media/servicenow-workflows-walkthrough.mp4?raw=true)** (about 70 seconds, captions, no sound)
-
-
+I built these on a personal ServiceNow developer instance. Watch the 72-second tour, or click a card to see how a workflow runs.
 
 https://github.com/user-attachments/assets/83aa4fcf-2563-4e74-896b-96743489cba7
 
+## Explore the workflows
 
-
-![Software installation flow](media/software-flow-1.png)
-
-## Workflows
-
-| Workflow | What it does | Status |
-| --- | --- | --- |
-| [Software Installation Request](workflows/software-installation-request.md) | Gets approval from the manager, or from the Service Desk if there is no manager, then creates an install task | Working |
-| [Guest Wi-Fi Access](workflows/guest-wifi-access.md) | Sends visitor Wi-Fi requests to Network Operations and records why longer access is needed | Working |
-| [Office Supplies Request](workflows/office-supplies-request.md) | Creates a delivery task and waits until it is done | Working, with a known issue |
-| [Incident Task Routing](workflows/incident-task-routing.md) | Uses a decision table to pick the support group from category and region | Working |
-| [Date Format Action](workflows/date-format-action.md) | Reusable action that changes `yyyy-MM-dd` to `dd-MM-yyyy` | Working |
-| [Shared Drive Access](workflows/shared-drive-access.md) | Requests access to a department drive, with stricter rules for Full Control | In progress |
-
-I have another project in its own repository: [Restore User Access](https://github.com/sethkhushi107-blip/servicenow-restore-user-access), which gives a user's removed roles back in one click.
+<table>
+<tr>
+<td width="50%"><a href="workflows/software-installation-request.md"><img src="visuals/card-software.png" alt="Software Installation Request, working"></a></td>
+<td width="50%"><a href="workflows/guest-wifi-access.md"><img src="visuals/card-wifi.png" alt="Guest Wi-Fi Access, working"></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="workflows/office-supplies-request.md"><img src="visuals/card-supplies.png" alt="Office Supplies Request, known issue"></a></td>
+<td width="50%"><a href="workflows/incident-task-routing.md"><img src="visuals/card-routing.png" alt="Incident Task Routing, working"></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="workflows/date-format-action.md"><img src="visuals/card-date.png" alt="Date Format Action, working"></a></td>
+<td width="50%"><a href="workflows/shared-drive-access.md"><img src="visuals/card-drive.png" alt="Shared Drive Access, in progress"></a></td>
+</tr>
+</table>
 
 ## What I used
 
-- Workflow Studio flows and a custom action with a script step
-- Service Catalog items, variables, variable sets and catalog UI policies
-- Approvals, catalog tasks and flow stages
-- Decision tables
-- A custom table with a reference qualifier
+| Skill | Where |
+| :-- | :-- |
+| **Approvals and branching** | Software Installation Request |
+| **Catalog tasks and stages** | Guest Wi-Fi Access |
+| **Wait conditions** | Office Supplies Request |
+| **Decision tables** | Incident Task Routing |
+| **Custom action with JavaScript** | Date Format Action |
+| **Custom table and form rules** | Shared Drive Access |
 
-## About this repository
+## More of my work
 
-Flows are built in the ServiceNow designer, so each page describes the trigger, steps and conditions needed to rebuild one. The repository does not contain an importable update set. The script is in [`scripts`](scripts/format-date.js).
+**[Restore User Access](https://github.com/sethkhushi107-blip/servicenow-restore-user-access)** gives a user's removed roles back in one click.
+
+<sub>These pages explain each flow so it can be rebuilt. There is no update set to import.</sub>
