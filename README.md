@@ -1,6 +1,6 @@
-<img src="visuals/hero.png" alt="ServiceNow Workflows. Six automations built in Workflow Studio by Khushi Seth" width="100%">
+# ServiceNow Workflows
 
-I built these on a personal ServiceNow developer instance. Watch the 72-second tour, or click a card to see how a workflow runs.
+Six automations I built in Workflow Studio on a personal ServiceNow developer instance. Watch the 72-second tour, or click a card to see how a workflow runs.
 
 https://github.com/user-attachments/assets/83aa4fcf-2563-4e74-896b-96743489cba7
 
