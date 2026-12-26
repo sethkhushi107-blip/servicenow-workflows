@@ -1,48 +1,44 @@
-# Incident Task Routing
+<img src="../visuals/banner-routing.png" alt="Incident Task Routing, working" width="100%">
 
-Assigns an incident task to the right support group using a decision table.
+<img src="../visuals/flow-routing.png" alt="Flow: an incident task is created or updated. Its category and region go into a decision table. America goes to the America Support Group and EMEA goes to the UK Support Group. The task is assigned and a work note is added." width="100%">
 
-**Flow name:** Decision Table FD
-**Trigger:** Incident Task created or updated
-**Status:** Working
+## How it works
 
-![Routing flow](../media/routing-flow.png)
+- **Rules live outside the flow.** A new region or group is a new row in the table, not another branch.
+- **The first matching rule wins,** and the flow sets the assignment group from it.
 
-## Flow steps
+| Category | America | EMEA |
+| :-- | :-- | :-- |
+| **Software** | America Support Group | UK Support Group |
+| **Hardware** | America Support Group | UK Support Group |
 
-1. **Make a decision:** sends the task's category and region to the `Demo` decision table and uses the first rule that matches.
-2. **Update Record:** sets the assignment group from the answer and adds a work note.
+## Tested
 
-## Decision table
+| Case | Result |
+| :-- | :-- |
+| Software, America | ✅ America Support Group |
+| Software, EMEA | ✅ UK Support Group |
+| Hardware rules | Not tested yet |
 
-| Category | Region | Assignment group |
-| --- | --- | --- |
-| Software | America | America Support Group |
-| Software | EMEA | UK Support Group |
-| Hardware | America | America Support Group |
-| Hardware | EMEA | UK Support Group |
+**Known limit:** the flow runs once per task, so later changes to the category or region do not move it.
 
-![Decision table rules](../media/routing-decision-table.png)
+## Next
 
-## Why a decision table
+- Add a default group for tasks that match no rule
+- Route again when the category or region changes
 
-The rules stay outside the flow. A new region or group means adding a row, not another If branch.
+## Look closer
 
-## Test result
+<details>
+<summary><b>Screens from ServiceNow</b></summary>
+<br>
 
-| Category | Region | Assigned to |
-| --- | --- | --- |
-| Software | America | America Support Group |
-| Software | EMEA | UK Support Group |
+<img src="../media/routing-flow.png" alt="Routing flow in Workflow Studio" width="100%">
 
-Both results match the decision table. The two hardware rules have not been tested yet.
+<img src="../media/routing-decision-table.png" alt="The four decision table rules" width="100%">
 
-## Known limit
+</details>
 
-The trigger is set to run once per task. If someone changes the category or region later, the task is not routed again.
+---
 
-## Next improvements
-
-- Set a default group for tasks that match no rule
-- Route the task again when its category or region changes
-- Test the hardware rules
+<p align="center"><a href="office-supplies-request.md">← Office Supplies Request</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="../README.md">All workflows</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="date-format-action.md">Date Format Action →</a></p>

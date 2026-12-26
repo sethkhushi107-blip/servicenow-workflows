@@ -1,42 +1,50 @@
-# Guest Wi-Fi Access
+<img src="../visuals/banner-wifi.png" alt="Guest Wi-Fi Access, working" width="100%">
 
-A host requests Wi-Fi for a visitor. Network Operations gets a task with the visitor's name and dates.
+<img src="../visuals/flow-wifi.png" alt="Flow: a host requests visitor Wi-Fi. If access is needed for more than 7 days, the reason is added to the work notes. Network Operations sets up access, then the request closes." width="100%">
 
-**Flow name:** wifi access
-**Trigger:** Service Catalog
-**Status:** Working
+## How it works
 
-![Guest Wi-Fi flow](../media/wifi-flow.png)
+- **Longer access needs a reason.** Ticking "more than 7 days" makes the justification mandatory, and the flow copies it to the work notes.
+- **The right team gets the job.** Network Operations receives a task with the visitor's name and dates.
+- **Progress is visible.** The request moves through three stages: Request received, Fulfillment and Completed.
 
-## Flow steps
+## Tested
 
-| Stage | Step |
-| --- | --- |
-| Request received | **Get Catalog Variables** reads the visitor details, dates and justification |
-| Request received | **If** access is needed for more than 7 days, add the justification to the work notes |
-| Fulfillment | **Create Catalog Task** for Network Operations and wait for it to close |
-| Completed | **Update Record** sets the requested item to Closed Complete |
+| Case | Result |
+| :-- | :-- |
+| One request from start to finish | ✅ Task and requested item closed |
 
-## Catalog form
+## Next
 
-| Question | Type | Mandatory |
-| --- | --- | --- |
-| Host | Reference (User) | No |
-| Visitor full name | Text | Yes |
-| Visitor company | Text | Yes |
-| Visitor email | Email | Yes |
-| Access start, Access end | Date | No |
-| Access needed for more than 7 days | Checkbox | No |
-| Justification | Multi-line text | Only when the checkbox is ticked |
+- Work out the 7 days from the dates
+- Make the dates mandatory and check their order
 
-A catalog UI policy shows the justification and makes it mandatory when the checkbox is ticked.
+## Look closer
 
-## Test result
+<details>
+<summary><b>Form questions</b></summary>
+<br>
 
-One request ran from start to finish. The Network Operations task and the requested item both ended as Closed Complete.
+| Question | Mandatory |
+| :-- | :-- |
+| Host | No |
+| Visitor full name | Yes |
+| Visitor company | Yes |
+| Visitor email | Yes |
+| Access start, Access end | No |
+| Access needed for more than 7 days | No |
+| Justification | When more than 7 days is ticked |
 
-## Next improvements
+</details>
 
-- Work out the 7 days from the dates instead of using a checkbox
-- Make the access dates mandatory and check that the end is after the start
-- Add an approval for longer access
+<details>
+<summary><b>Screen from ServiceNow</b></summary>
+<br>
+
+<img src="../media/wifi-flow.png" alt="Guest Wi-Fi flow in Workflow Studio" width="100%">
+
+</details>
+
+---
+
+<p align="center"><a href="software-installation-request.md">← Software Installation Request</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="../README.md">All workflows</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="office-supplies-request.md">Office Supplies Request →</a></p>

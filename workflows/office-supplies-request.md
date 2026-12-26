@@ -1,43 +1,53 @@
-# Office Supplies Request
+<img src="../visuals/banner-supplies.png" alt="Office Supplies Request, known issue" width="100%">
 
-An employee orders stationery. The flow creates a delivery task and waits until the delivery is done.
+<img src="../visuals/flow-supplies.png" alt="Flow: an employee orders supplies. The flow creates a request and item, creates a delivery task, waits for delivery, then closes the request and item it created." width="100%">
 
-**Flow name:** supplies
-**Trigger:** Service Catalog
-**Status:** Working, with a known issue
+## How it works
 
-![Office supplies form](../media/office-supplies-form.png)
-![Office supplies flow](../media/office-supplies-flow.png)
+- **Delivery is tracked.** The flow creates a "Deliver office supplies" task and waits until it is closed.
+- **Records close by themselves.** After delivery, the flow closes the item and request it created.
 
-## Flow steps
+> [!WARNING]
+> **Known issue:** ServiceNow already creates a request for every order, but this flow makes a second one and closes that. The original stays open. The fix is to use the item from the trigger, as the Wi-Fi and Software flows do.
 
-1. **Create Record:** a request.
-2. **Create Record:** a requested item under that request.
-3. **Create Record:** a "Deliver office supplies" catalog task.
-4. **Wait For Condition:** the task is Closed Complete.
-5. **Update Record:** close the requested item and add the work note "supplies delivered".
-6. **Update Record:** close the request.
+## Tested
 
-## Catalog form
+| Case | Result |
+| :-- | :-- |
+| Two orders from start to finish | ✅ Records made by the flow closed |
+| Original request | ❌ Stays open |
 
-| Question | Type | Notes |
-| --- | --- | --- |
-| Item needed | Multiple choice | Notebook, Pen, Stapler, Whiteboard markers, Other |
-| Quantity | Text | Mandatory |
-| Specify other item | Text | Shown and mandatory when Item needed is Other |
-| Delivery floor and desk | Text | Mandatory |
-| Additional notes | Multi-line text | |
-
-## Test result
-
-Two orders ran to the end, and the records created by the flow were closed.
-
-## Known issue
-
-ServiceNow already creates a request and requested item when someone orders. This flow creates a second pair and closes those, so the original request stays open. The fix is to use the requested item from the trigger and remove steps 1 and 2. I used that approach in the Guest Wi-Fi and Software Installation flows.
-
-## Next improvements
+## Next
 
 - Fix the duplicate request
-- Assign the task to the group only, not to a fixed person
 - Show the item, quantity and desk on the delivery task
+
+## Look closer
+
+<details>
+<summary><b>Form questions</b></summary>
+<br>
+
+| Question | Notes |
+| :-- | :-- |
+| Item needed | Notebook, Pen, Stapler, Whiteboard markers or Other |
+| Specify other item | Shown and mandatory for Other |
+| Quantity | Mandatory |
+| Delivery floor and desk | Mandatory |
+| Additional notes | Optional |
+
+</details>
+
+<details>
+<summary><b>Screens from ServiceNow</b></summary>
+<br>
+
+<img src="../media/office-supplies-form.png" alt="Office supplies catalog form" width="100%">
+
+<img src="../media/office-supplies-flow.png" alt="Office supplies flow in Workflow Studio" width="100%">
+
+</details>
+
+---
+
+<p align="center"><a href="guest-wifi-access.md">← Guest Wi-Fi Access</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="../README.md">All workflows</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="incident-task-routing.md">Incident Task Routing →</a></p>

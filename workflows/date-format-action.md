@@ -1,35 +1,42 @@
-# Date Format Action
+<img src="../visuals/banner-date.png" alt="Date Format Action, working" width="100%">
 
-A reusable custom action that changes a date from `yyyy-MM-dd` to `dd-MM-yyyy` and keeps the time if there is one.
+<img src="../visuals/flow-date.png" alt="Flow: a new incident triggers the flow. Its created date is read. If it has three date parts, they are reordered and written to the log. If not, the flow stops with a clear error." width="100%">
 
-**Action name:** Custom Action Demo STP
-**Test flow:** test my custom action
-**Status:** Working
+## How it works
 
-![Script step](../media/date-format-script.png)
+| Goes in | Comes out |
+| :-- | :-- |
+| `2026-12-16 07:50:02` | `16-12-2026 07:50:02` |
 
-## Input and output
+```javascript
+var raw = String(inputs.source_date || '').trim();
+var parts = raw.split(' ');
+var d = parts[0].split('-');
+```
 
-| | Name | Type | Example |
-| --- | --- | --- | --- |
-| Input | `input_date` | String | `2026-12-16 07:50:02` |
-| Output | `result_date` | String | `16-12-2026 07:50:02` |
-
-The script is in [`scripts/format-date.js`](../scripts/format-date.js).
-
-## Test flow
-
-![Test flow](../media/date-format-flow.png)
-
-1. **Trigger:** an incident is created.
-2. **Custom Action Demo STP:** receives the incident's created date.
-3. **Log:** writes the new date to the log.
+See the full script in [`format-date.js`](../scripts/format-date.js).
 
 ## What I learned
 
-In the first version, the date check rejected a valid date and the script returned without an error. The flow showed Complete, but the log had no date. The script now turns the input into a clean string and throws an error if the date is wrong, so a failure is easy to see.
+My first version rejected a valid date and ended quietly. The flow showed Complete, but the log had no date. Now the script cleans the input first and throws an error when the date is wrong, so failures are easy to see.
 
-## Next improvements
+## Next
 
-- Convert the time from UTC to the user's time zone
+- Convert the time to the user's time zone
 - Check that the day and month are real values
+
+## Look closer
+
+<details>
+<summary><b>Screens from ServiceNow</b></summary>
+<br>
+
+<img src="../media/date-format-script.png" alt="Script step of the custom action" width="100%">
+
+<img src="../media/date-format-flow.png" alt="Test flow in Workflow Studio" width="100%">
+
+</details>
+
+---
+
+<p align="center"><a href="incident-task-routing.md">← Incident Task Routing</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="../README.md">All workflows</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="shared-drive-access.md">Shared Drive Access →</a></p>

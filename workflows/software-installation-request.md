@@ -1,48 +1,56 @@
-# Software Installation Request
+<img src="../visuals/banner-software.png" alt="Software Installation Request, working" width="100%">
 
-An employee asks for software. The right person approves it, Desktop Support installs it, and the request closes by itself.
+<img src="../visuals/flow-software.png" alt="Flow: an employee requests software. The manager decides, or the Service Desk if there is no manager. If approved, Desktop Support installs it and the request closes. If rejected, the request closes and the requester is told." width="100%">
 
-**Flow name:** Software Installation Request Fulfillment
-**Trigger:** Service Catalog
-**Status:** Working
+## How it works
 
-![First half of the flow](../media/software-flow-1.png)
-![Second half of the flow](../media/software-flow-2.png)
+- **No request gets stuck.** If the person has no manager, the Service Desk group approves instead.
+- **The flow waits for the work.** The request closes only after Desktop Support finishes the task.
+- **Rejections are explained.** The requester gets a comment and the request closes.
 
-## Flow steps
+## Tested
 
-1. **Get Catalog Variables:** reads `requested_for`.
-2. **If the person has a manager:** ask the manager for approval.
-3. **Else:** ask the Service Desk group for approval, so the request does not get stuck.
-4. **If approved:** create a catalog task for Desktop Support, wait for it to close, then set the requested item to Closed Complete.
-5. **Else if rejected:** set the requested item to Closed Incomplete and add the comment "Your software installation request was rejected."
+| Case | Result |
+| :-- | :-- |
+| Approved and installed | ✅ Closed Complete |
+| Rejected | ✅ Closed Incomplete |
+| Approved, not installed yet | ✅ Stays open and waits |
 
-## Catalog form
+## Next
 
-| Question | Type | Notes |
-| --- | --- | --- |
-| Requested for | Reference (User) | |
-| Device type | Select box | Laptop, Desktop, Virtual desktop |
-| Software | Select box | VS Code, Notepad++, Adobe Acrobat Pro, Microsoft Visio, Other |
-| Software name, Vendor website | Text and URL | Shown and mandatory when Software is Other |
-| Version | Text | Shown when Software is Other |
-| Licence required | Yes / No | |
-| Business justification | Multi-line text | Mandatory |
+- Remind approvers who have not answered
+- Show the software name and version on the install task
 
-**UI policies**
+## Look closer
 
-- Choosing **Other** shows the extra software fields.
-- Choosing **Acrobat Pro** or **Visio** shows a paid software notice and locks the licence question to Yes.
+<details>
+<summary><b>Form questions and rules</b></summary>
+<br>
 
-## Test results
+| Question | Type |
+| :-- | :-- |
+| Requested for | Reference (User) |
+| Device type | Laptop, Desktop or Virtual desktop |
+| Software | VS Code, Notepad++, Adobe Acrobat Pro, Microsoft Visio or Other |
+| Software name, Vendor website | Shown and mandatory for Other |
+| Version | Shown for Other |
+| Licence required | Yes or No |
+| Business justification | Mandatory |
 
-| Case | Approval | Result |
-| --- | --- | --- |
-| Approved and installed | Approved | Closed Complete |
-| Rejected | Rejected | Closed Incomplete |
-| Approved, install not finished | Approved | Stays open and waits for the task |
+Choosing **Acrobat Pro** or **Visio** shows a paid software notice and locks the licence answer to Yes.
 
-## Next improvements
+</details>
 
-- Add a due date or reminder for approvals that nobody answers
-- Include the software name and version in the install task
+<details>
+<summary><b>Screens from ServiceNow</b></summary>
+<br>
+
+<img src="../media/software-flow-1.png" alt="First half of the flow in Workflow Studio" width="100%">
+
+<img src="../media/software-flow-2.png" alt="Second half of the flow in Workflow Studio" width="100%">
+
+</details>
+
+---
+
+<p align="center"><a href="shared-drive-access.md">← Shared Drive Access</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="../README.md">All workflows</a> &nbsp;&nbsp;|&nbsp;&nbsp; <a href="guest-wifi-access.md">Guest Wi-Fi Access →</a></p>
